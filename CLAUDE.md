@@ -47,8 +47,15 @@ if a fresh shell says `node: command not found`, run
 - `npm run build` — typecheck (`tsc -b`) then build to `dist/`
 - `npm run preview` — serve the built `dist/` locally, to sanity-check a production build
 - `npm run deploy` — build, then deploy `dist/` to Firebase Hosting (project `scrollie-app`)
-
-No automated tests yet. Stage 2 (accounts) should add Firestore security
-rules tests before anyone relies on them, per the rule above.
+- `npm run test:rules` — run the Firestore security rules tests
+  (`tests/firestore.rules.test.mjs`) against the Firestore emulator. Needs a
+  JRE (17+ is enough for the emulator itself, but `firebase-tools` currently
+  refuses to launch it below Java 25) — this machine doesn't have `java` on
+  PATH by default, so also run
+  `export PATH="$HOME/.local/jre/bin:$PATH"` first if it's missing. Always
+  re-run this after editing `firestore.rules`, before deploying the rules.
+- `npx firebase-tools@latest deploy --only firestore:rules --project scrollie-app`
+  — deploy just the security rules (not bundled into `npm run deploy`,
+  which only touches Hosting)
 
 Live site: https://scrollie-app.web.app
