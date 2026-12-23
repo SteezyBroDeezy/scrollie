@@ -38,4 +38,17 @@ No app code exists yet. This folder holds the plan and design.
 
 ## Commands
 
-Add the install, run, test and deploy commands here once stage 1 creates them.
+A React + TypeScript + Vite PWA. Node is managed with nvm on this machine —
+if a fresh shell says `node: command not found`, run
+`export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh"` first.
+
+- `npm install` — install dependencies (run once, or after pulling changes to package.json)
+- `npm run dev` — local dev server with hot reload
+- `npm run build` — typecheck (`tsc -b`) then build to `dist/`
+- `npm run preview` — serve the built `dist/` locally, to sanity-check a production build
+- `npm run deploy` — build, then deploy `dist/` to Firebase Hosting (project `scrollie-app`)
+
+No automated tests yet. Stage 2 (accounts) should add Firestore security
+rules tests before anyone relies on them, per the rule above.
+
+Live site: https://scrollie-app.web.app
