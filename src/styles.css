@@ -46,6 +46,8 @@ main>section{position:absolute;inset:0}
 .wide{width:100%;margin-top:10px}
 .txtb{color:var(--blue);font-weight:600;padding:0 6px}
 .bad{color:var(--red)}
+.danger{background:var(--red);color:#fff;font-weight:600;padding:0 18px}
+.error-note{color:var(--red);font-size:14px;margin-top:8px}
 #folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
 #folders button{padding:0;text-align:left;display:block}
 #folders b,#folders span{display:block;padding:0 2px;overflow-wrap:anywhere}
@@ -67,6 +69,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
 .bar i{display:block;height:14px;border-radius:7px;background:var(--soft);overflow:hidden}
 .bar i u{display:block;height:100%;border-radius:7px}
 .gh{margin-top:12px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border-radius:22px;font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1.5px var(--mute);color:var(--mute)}.chips [aria-pressed=true]{box-shadow:none}
+.hero{border-radius:20px;overflow:hidden;background:#1b2a6b;color:#fff}
+.hero .art{width:100%;height:150px}.hero div{padding:16px 18px 20px}.hero h2{font-size:25px;margin-bottom:6px}
+.hero .go{background:#fff;color:#14161a}.hero .txtb{color:#fff}
 nav{display:flex;background:var(--bg);padding:4px 10px;border-top:1px solid var(--soft)}
 nav button{flex:1;display:grid;justify-items:center;font-size:13px;font-weight:600;color:var(--mute);padding:6px}
 nav button[aria-current=page]{color:var(--ink)}nav button[aria-current=page] svg{fill:currentColor}

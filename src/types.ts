@@ -35,6 +35,8 @@ export interface ScrollieState {
   mutedTopics: string[]
   textSize: number
   folders: Folder[]
+  /** Only meaningful once signed in — see docs/plan.md's users/{uid} layout. Empty for guests. */
+  name: string
 }
 
 /** Grouping of topics, by their `group` field, in a stable display order. */

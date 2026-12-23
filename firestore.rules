@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// Each person's data lives under users/{uid} and its subcollections
+// (reactions, folders, saves — see docs/plan.md's data layout). Only the
+// signed-in owner of that uid may read or write any of it. See
+// tests/firestore.rules.test.mjs for the tests this is required to pass.
+//
+// The cards collection (added in stage 3) is public to read — anyone can
+// browse without an account — but never writable from a client. Only the
+// content job, running with admin credentials that bypass these rules,
+// is allowed to write cards.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /cards/{cardId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+      match /{collection}/{docId} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+  }
+}

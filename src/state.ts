@@ -8,6 +8,7 @@ function freshState(): ScrollieState {
     mutedTopics: [],
     textSize: 1,
     folders: [],
+    name: '',
   }
 }
 
