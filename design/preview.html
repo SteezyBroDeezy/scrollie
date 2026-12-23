@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Scrollie app preview</title>
+<meta name="claude:search" content="A clickable phone preview of an ideas feed app called Scrollie. Swipe through full-screen illustrated cards of quotes, book ideas, short facts and placeholder news on science, animals, Magic cards, disc golf, music production, Colorado trails, travel and Rocky Mountain weather. Topics are grouped and can be followed or dropped, like or dislike them to change what comes next, and follow links to full articles, and save them into folders. Includes sign-in, password reset and account settings mock-ups. Similar in kind to a microlearning or daily quotes app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14161a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gloock&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161a);--ink:light-dark(#14161a,#f3f4f6);--soft:light-dark(#eeeff2,#24272e);--mute:light-dark(#5a606b,#a8aeb9);--blue:light-dark(#1b55d9,#86aaff);--on:light-dark(#fff,#0d1a38);--red:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--back,#f2b632);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden;transition:background .4s}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;min-height:44px;padding:0 14px;border-radius:12px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+svg{display:block}
+h1,h2,h3,p{margin:0}
+h1,h2,.q{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance}
+#app{height:100%;max-width:480px;margin:auto;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
+main{flex:1;min-height:0;position:relative}
+main>section{position:absolute;inset:0}
+[hidden]{display:none!important}
+/* feed */
+#feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+#feed::-webkit-scrollbar{display:none}
+.card{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;background:var(--c);color:var(--t);--blue:currentColor}
+.card>svg{flex:1 1 0;min-height:90px;width:100%}
+.txt{padding:18px 22px 0;font-size:calc(17px*var(--size,1))}
+.txt small{display:block;font-size:14px;font-weight:600;margin-bottom:10px}
+.txt h2{font-size:calc(clamp(27px,8vw,34px)*var(--size,1));margin-bottom:10px}
+.q{font-size:calc(clamp(24px,7.2vw,31px)*var(--size,1));line-height:1.2;margin-bottom:12px}
+.by{font-size:14px;margin-top:10px}
+.more{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;color:inherit;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px;border-radius:4px}.more .i{width:18px;height:18px}
+.act{display:flex;gap:6px;padding:4px 14px 14px}
+.act button{flex:1;display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:600;padding:8px 2px}
+.act button[aria-pressed=true]{background:var(--t);color:var(--c)}
+.act button[aria-pressed=true] svg{fill:currentColor}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#kinds{position:absolute;top:10px;left:0;right:0;z-index:2;display:flex;justify-content:center;gap:5px;pointer-events:none}
+#kinds button{pointer-events:auto;background:#14161a;color:#fff;font-size:14px;font-weight:600;border-radius:22px;padding:0 11px}
+#kinds button[aria-pressed=true]{background:#fff;color:#14161a}
+.end{justify-content:center;padding:32px;gap:16px}
+/* pages */
+.page{overflow-y:auto;padding:24px 20px 32px}
+.page h1{font-size:36px;margin-bottom:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top h1{overflow-wrap:anywhere}
+.go{background:var(--blue);color:var(--on);font-weight:600;padding:0 18px}
+.alt{background:var(--soft);font-weight:600}
+.wide{width:100%;margin-top:10px}
+.txtb{color:var(--blue);font-weight:600;padding:0 6px}
+.bad{color:var(--red)}
+#folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+#folders button{padding:0;text-align:left;display:block}
+#folders b,#folders span{display:block;padding:0 2px;overflow-wrap:anywhere}
+#folders span,.note{color:var(--mute);font-size:14px}
+.cov{aspect-ratio:1.15;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:var(--soft);margin-bottom:8px}
+.cov svg{width:100%;height:100%}.cov>:first-child{grid-row:1/3}.cov>:only-child{grid-column:1/3}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:10px 0;border-radius:0;border-bottom:1px solid var(--soft);min-height:56px}
+.row>svg:first-child:not(.i){width:64px;height:64px;border-radius:12px;flex:none}
+.row>span{flex:1;overflow-wrap:anywhere}.row em{font-style:normal;color:var(--mute);display:block;font-size:14px}
+input:not([type=checkbox]):not([type=range]){width:100%;height:48px;border:1.5px solid var(--mute);border-radius:12px;background:var(--bg);padding:0 14px;font-size:16px;margin-top:4px}
+input[readonly]{background:var(--soft)!important;border-color:transparent!important}
+label.f{display:block;margin-top:14px;font-weight:600;font-size:15px}
+input[type=checkbox]{appearance:none;flex:none;width:50px;height:30px;border-radius:15px;background:var(--mute);position:relative;margin:0;cursor:pointer}
+input[type=checkbox]::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}
+input[type=checkbox]:checked{background:var(--blue)}input[type=checkbox]:checked::after{left:23px;background:var(--on)}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+.page h3{font-size:19px;margin:30px 0 6px}
+.bar{display:grid;grid-template-columns:146px 1fr;gap:12px;align-items:center;min-height:38px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--soft);overflow:hidden}
+.bar i u{display:block;height:100%;border-radius:7px}
+.gh{margin-top:12px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border-radius:22px;font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1.5px var(--mute);color:var(--mute)}.chips [aria-pressed=true]{box-shadow:none}
+.hero{border-radius:20px;overflow:hidden;background:#1b2a6b;color:#fff}
+.hero svg{width:100%;height:150px}.hero div{padding:16px 18px 20px}.hero h2{font-size:25px;margin-bottom:6px}
+.hero .go{background:#fff;color:#14161a}.hero .txtb{color:#fff}
+nav{display:flex;background:var(--bg);padding:4px 10px;border-top:1px solid var(--soft)}
+nav button{flex:1;display:grid;justify-items:center;font-size:13px;font-weight:600;color:var(--mute);padding:6px}
+nav button[aria-current=page]{color:var(--ink)}nav button[aria-current=page] svg{fill:currentColor}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:480px;max-height:88%;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink);overflow-y:auto}
+dialog::backdrop{background:#0009}
+.sheet{padding:20px 20px 28px}.sheet h2{font-size:27px;margin-bottom:6px}
+#view .card{height:auto}#view .card>svg{flex:none;height:210px}
+#toast{position:absolute;left:14px;right:14px;top:64px;z-index:5;background:#14161a;color:#fff;border-radius:14px;padding:6px 8px 6px 16px;display:flex;align-items:center;justify-content:space-between;min-height:52px;font-weight:500;box-shadow:0 0 0 1px #fff3}
+#toast button{color:#a9c2ff;font-weight:700}
+@media(max-height:600px){.card>svg{min-height:56px}.txt{padding-top:12px}.txt small{margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app">
+<main>
+ <section id="p-feed"><div id="kinds" role="group" aria-label="Show"></div><div id="feed" tabindex="0" aria-label="Ideas feed"></div></section>
+ <section id="p-saved" class="page" hidden></section>
+ <section id="p-you" class="page" hidden></section>
+</main>
+<div id="toast" role="status" hidden></div>
+<nav aria-label="Main"></nav>
+</div>
+<dialog id="dlg"></dialog>
+<script>
+{
+const T={ // topic: card colour, text, two art colours, one highlight
+Philosophy:['#f2b632','#1d1608','#d98a1c','#fff0c2','#7a3410'],
+Science:['#1b2a6b','#fff','#33479f','#f4c9a8','#e8684a'],
+Animals:['#175a3e','#fff','#2f8558','#a9d59a','#f6d77a'],
+History:['#a83f1d','#fff','#7d2a10','#f3c7a0','#ffe6c9'],
+Books:['#f5cfd6','#3b0d1e','#d9465f','#fff4f2','#7b1d3a'],
+Learning:['#74c7da','#08262f','#3f9db5','#e4f7fa','#f26b4e'],
+'Magic cards':['#4a1f5c','#fff','#7a3c8f','#f0d9a8','#e8743b'],
+'Electronic music':['#ff5d8f','#2b0414','#d23468','#ffe3a6','#3a0a5e'],
+Trails:['#e9d9a6','#2a220c','#8aa05a','#fffaf0','#c4502a'],
+'Rockies weather':['#35506b','#fff','#56758f','#e6edf2','#ffd34d'],
+'Disc golf':['#bfe3f2','#0b2a38','#5d9a55','#ffffff','#e2452f'],
+'Music production':['#5b2be0','#fff','#7f57f0','#ffe08a','#1d0a57'],
+Ableton:['#ffd23f','#241a00','#f0a91c','#ffffff','#2a2118'],
+'Vital and VSTs':['#0f6f74','#fff','#1a9298','#c9f5ea','#062f33'],
+'Colorado trails':['#f4b08a','#2f1206','#7d8f4e','#fff6ea','#a8321f'],
+'Colorado parks':['#c9d7f0','#0f1f3f','#6f8f6a','#ffffff','#d2592f'],
+'Colorado trips':['#8e2f4f','#fff','#6b1e38','#f7cfa8','#f2a03d'],
+'US hidden gems':['#10405c','#fff','#1d6383','#f3d9a4','#f08a4b'],
+Travel:['#f7e3c4','#33200a','#d99a52','#ffffff','#2563a8']};
+/* what the person picks from: related topics under one heading */
+const G={'Science and animals':['Science','Animals'],'Ideas and learning':['Learning','Philosophy','History','Books'],'Music making':['Electronic music','Music production','Ableton','Vital and VSTs'],'Hiking and weather':['Trails','Colorado trails','Colorado parks','Rockies weather'],'Places to go':['Colorado trips','US hidden gems','Travel'],'Games':['Magic cards','Disc golf']};
+const gof=t=>Object.keys(G).find(g=>G[g].includes(t));
+const K={News:'News',Quote:'Quotes',Book:'Books',Idea:'Ideas'};
+const own='Written for this preview',ph='Placeholder, not a real story';const nth={};
+const C=[
+['ph1','Philosophy','Quote','','Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.','Marcus Aurelius, Meditations, translated by George Long'],
+['ph2','Philosophy','Idea','The ship that kept changing','Replace every plank of a ship, one at a time. Is it still the same ship? People have argued about it since ancient Greece, and your own body raises the same question.',own],
+['ph3','Philosophy','Quote','','It is not that we have a short space of time, but that we waste much of it.','Seneca, On the Shortness of Life, translated by John W. Basore'],
+['ph4','Philosophy','Idea','Two piles for every worry','Epictetus sorted life into what is up to us, like our choices, and what is not, like other people’s opinions. Put today’s worry in a pile before you spend energy on it.',own],
+['sc1','Science','Idea','A day longer than a year','Venus takes about 243 Earth days to turn once, but only about 225 to go around the Sun. Its day outlasts its year.',own],
+['sc2','Science','Idea','You see the Sun late','Sunlight needs a little over eight minutes to reach us. Every sunset you have watched had already happened.',own],
+['sc3','Science','Idea','You are mostly ancient','Nearly all the hydrogen in your body formed just after the Big Bang. By count of atoms, that makes most of you over 13 billion years old.',own],
+['sc4','Science','Idea','The radioactive banana','Bananas hold a trace of naturally radioactive potassium. So do you, all the time, and the amount is harmless.',own],
+['na1','Animals','Idea','Three hearts, blue blood','An octopus has two hearts to push blood through its gills and a third for the rest of its body. The blood is blue because it carries oxygen with copper.',own],
+['na2','Animals','Quote','','From so simple a beginning endless forms most beautiful and most wonderful have been, and are being, evolved.','Charles Darwin, On the Origin of Species'],
+['na3','Animals','Idea','Sharks came before trees','Sharks go back more than 400 million years. The first true forests grew tens of millions of years later.',own],
+['na4','Animals','Idea','Crows hold grudges','Researchers in Seattle wore masks while catching crows. Years later, crows still scolded anyone wearing the same face.',own],
+['hi1','History','Idea','Oxford is older than the Aztecs','Teaching was under way at Oxford by 1096. The Aztec capital, Tenochtitlan, was founded around 1325.',own],
+['hi2','History','Quote','','If there is no struggle there is no progress.','Frederick Douglass, speech on West India Emancipation, 1857'],
+['hi3','History','Idea','Cleopatra and the Moon','Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid, by several hundred years.',own],
+['hi4','History','Idea','Code before computers','In 1843 Ada Lovelace published step-by-step instructions for a calculating machine that was never finished.',own],
+['bo1','Books','Book','Walden','Henry David Thoreau spent two years in a small cabin by a pond to find out how little he needed. The useful question he leaves you: what does each thing you own cost you in life?','Henry David Thoreau, 1854. Summary written for this preview'],
+['bo2','Books','Book','Frankenstein','Mary Shelley began it at 18. The monster is not the warning. The warning is a maker who walks away from what he made.','Mary Shelley, 1818. Summary written for this preview'],
+['bo3','Books','Quote','','The person, be it gentleman or lady, who has not pleasure in a good novel, must be intolerably stupid.','Jane Austen, Northanger Abbey'],
+['bo4','Books','Book','Flatland','A square living in a flat world meets a sphere and cannot make sense of it. A very short book about how hard it is to picture what you have never seen.','Edwin A. Abbott, 1884. Summary written for this preview'],
+['mi1','Learning','Idea','Forgetting is a curve','Most of what we forget goes soon after we learn it, then the loss slows down. A quick review the next day does more than a long one next month.',own],
+['mi2','Learning','Idea','Think on your feet','In a 2014 Stanford study, people came up with noticeably more creative ideas while walking than while sitting.',own],
+['mi3','Learning','Quote','','Nothing is so painful to the human mind as a great and sudden change.','Mary Shelley, Frankenstein'],
+['mi4','Learning','Idea','A tomato on the desk','Francesco Cirillo studied in 25-minute bursts, timed with a tomato-shaped kitchen timer. Pomodoro is Italian for tomato.',own],
+['mg1','Magic cards','Idea','It began in 1993','Richard Garfield designed Magic: The Gathering, and it reached shops in 1993. It is widely credited as the first trading card game of its kind.',own],
+['mg2','Magic cards','News','Sample headline: a new set is revealed','A real story about card previews, release dates or banned cards would sit here, with a link to where it came from.',ph],
+['mg3','Magic cards','Idea','Why decks run about 24 lands','A common starting point for a 60-card deck is around 24 lands, or 40 percent. Fewer and you get stuck. More and you run out of things to do.',own],
+['em1','Electronic music','Idea','The flop that shaped dance music','Roland’s TR-808 drum machine came out in 1980 and was dropped within a few years. Cheap second-hand units then helped build hip-hop, electro and techno.',own],
+['em2','Electronic music','News','Sample headline: a producer announces an album','Real stories about releases, festivals and new gear would sit here, with a link to where they came from.',ph],
+['em3','Electronic music','Idea','Four on the floor','House and techno usually put a kick drum on every beat of the bar. Listen for it, then notice how the track changes when it drops out.',own],
+['tr1','Trails','Idea','Mexico to Canada, on foot','The Continental Divide Trail runs roughly 3,000 miles along the spine of the Rockies, through New Mexico, Colorado, Wyoming, Idaho and Montana.',own],
+['tr2','Trails','News','Sample headline: a high pass reopens','Real trail openings, closures and trip stories would sit here, with a link to where they came from.',ph],
+['tr3','Trails','Idea','Weigh the big three first','Shelter, sleep system and backpack are usually the heaviest things you carry. Trimming those beats sawing the handle off a toothbrush.',own],
+['we1','Rockies weather','Idea','Why hikers start at dawn','In summer, thunderstorms often build over the high Rockies by early afternoon. The usual advice is to be off the summit by noon.',own],
+['we2','Rockies weather','News','Sample headline: heavy snow on the Front Range','A real storm story would sit here with its time and source. This is not a forecast or a warning.',ph],
+['we3','Rockies weather','Idea','103 degrees in a day','In January 1972 the temperature in Loma, Montana climbed from 54 below zero to 49 above, in Fahrenheit, within 24 hours.',own],
+['dg1','Disc golf','Idea','Four numbers on a disc','Most discs are rated for speed, glide, turn and fade. The last two tell you how it curves early and late in the flight. Beginners usually do best with low speed.',own],
+['dg2','Disc golf','News','Sample headline: a new course opens','Real tournament results, course openings and disc releases would sit here, with a link.',ph],
+['mp1','Music production','Idea','Let the kick through','Sidechain compression turns the bass down for a moment each time the kick hits. It clears space, and pushed harder it gives dance music its pumping feel.',own],
+['mp2','Music production','News','Sample headline: a studio tool gets an update','Real production news and tutorials would sit here, with a link.',ph],
+['ab1','Ableton','Idea','Two views, two ways to think','Ableton Live’s Session View is for jamming with loops in any order. Arrangement View lays them on a timeline. Many people sketch in one and finish in the other.',own],
+['ab2','Ableton','News','Sample headline: a new Live version','Real release notes, packs and tips would sit here, with a link.',ph],
+['vi1','Vital and VSTs','Idea','Move through the table','Wavetable synths like Vital hold a row of wave shapes. Sweep the position with a slow LFO and one held note starts to change and breathe.',own],
+['vi2','Vital and VSTs','News','Sample headline: a free plugin is released','Real plugin releases, presets and sound design walk-throughs would sit here, with a link.',ph],
+['ct1','Colorado trails','Idea','Denver to Durango on foot','The Colorado Trail runs close to 500 miles across the state, through several mountain ranges, at an average height above 10,000 feet.',own],
+['ct2','Colorado trails','News','Sample headline: a new trail opens','Real openings, closures and trail work would sit here, with a link to the park or agency. Not a real trail report.',ph],
+['cp1','Colorado parks','Idea','The tallest dunes in North America','Great Sand Dunes National Park has sand piled over 700 feet high, with snowy mountains right behind it.',own],
+['cp2','Colorado parks','News','Sample headline: a park changes its hours','Real park updates on passes, roads and closures would sit here, with a link. Not a real notice.',ph],
+['cd1','Colorado trips','Idea','The Million Dollar Highway','US 550 climbs between Ouray and Silverton through the San Juan Mountains, with tight curves and long stretches of no guardrail.',own],
+['cd2','Colorado trips','News','Sample headline: a mountain town to visit','Real Colorado destination stories would sit here, with a link.',ph],
+['hg1','US hidden gems','Idea','Trees that live for thousands of years','Great Basin National Park in Nevada has some of the oldest trees on Earth, a marble cave and very dark night skies.',own],
+['hg2','US hidden gems','News','Sample headline: a quiet place worth the drive','Real stories about lesser-known places in the United States would sit here, with a link.',ph],
+['tv1','Travel','Idea','Flying east is harder','Most people find jet lag worse going east, because it is harder to fall asleep early than to stay up late.',own],
+['tv2','Travel','News','Sample headline: a new route is announced','Real travel news would sit here, with a link.',ph],
+['sc5','Science','News','Sample headline: a new study is out','A short summary of a real paper would sit here: what they tested, what they found, how sure they are, and a link.',ph],
+['na5','Animals','News','Sample headline: researchers track a herd','A summary of a real animal study would sit here, with a link to the paper or article.',ph],
+['mi5','Learning','News','Sample headline: a classroom study reports back','A summary of real education research would sit here, with a link to the paper or article.',ph]
+].map(([id,topic,kind,title,body,src])=>({id,topic,kind,title,body,src,v:(nth[topic]=(nth[topic]??-1)+1)%4}));
+/* where each card's link goes: a number is a free book on Project Gutenberg, a name is a Wikipedia article */
+const L={ph1:'Meditations',ph2:'Ship_of_Theseus',ph3:'De_Brevitate_Vitae_(Seneca)',ph4:'Enchiridion_of_Epictetus',sc1:'Venus',sc2:'Sunlight',sc3:'Big_Bang_nucleosynthesis',sc4:'Banana_equivalent_dose',na1:'Octopus',na2:1228,na3:'Shark',na4:'American_crow',hi1:'University_of_Oxford',hi2:'Frederick_Douglass',hi3:'Cleopatra',hi4:'Ada_Lovelace',bo1:205,bo2:84,bo3:121,bo4:97,mi1:'Forgetting_curve',mi2:'Walking',mi3:84,mi4:'Pomodoro_Technique',mg1:'Magic:_The_Gathering',mg3:'Magic:_The_Gathering',em1:'Roland_TR-808',em3:'Four_on_the_floor_(music)',tr1:'Continental_Divide_Trail',tr3:'Backpacking_(hiking)',we1:'Thunderstorm',we3:'Loma,_Montana',dg1:'Disc_golf',mp1:'Dynamic_range_compression',ab1:'Ableton_Live',vi1:'Wavetable_synthesis',ct1:'Colorado_Trail',cp1:'Great_Sand_Dunes_National_Park_and_Preserve',cd1:'Million_Dollar_Highway',hg1:'Great_Basin_National_Park',tv1:'Jet_lag'};
+const more=c=>{const l=L[c.id];return l?`<a class="more" target="_blank" rel="noopener" href="${typeof l=='number'?'https://www.gutenberg.org/ebooks/'+l:'https://en.wikipedia.org/wiki/'+l}">${typeof l=='number'?'Read the full book free':'Learn more on Wikipedia'}${ic('out')}</a>`:`<button class="more" data-a="story">Read the full article${ic('out')}</button>`};
+const by=Object.fromEntries(C.map(c=>[c.id,c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const $=s=>document.querySelector(s);
+
+/* art: one scene per topic, shifted by v */
+const A={
+Philosophy:(a,b,d,v)=>`<circle cx="${130+v*45}" cy="${120+v*8}" r="86" fill="${b}"/><path d="M0 235q110-70 210-20t190-30V320H0z" fill="${a}"/><path d="M0 275q150-50 400 5v40H0z" fill="${d}"/><path d="M${250-v*40} 320q-60-34 0-60t-14-46q-20 26-54 44t10 62z" fill="${b}"/><path d="M${290-v*50} 258v-70q0-26 24-26t24 26v70z" fill="${d}"/><path d="M${299-v*50} 258v-66q0-20 15-20t15 20v66z" fill="${b}"/>`,
+Science:(a,b,d,v)=>`${[[40,60],[90,190],[350,50],[320,240],[200,40],[60,270],[375,160]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${2+i%3}" fill="${b}"/>`).join('')}<ellipse cx="200" cy="165" rx="185" ry="${54+v*12}" fill="none" stroke="${a}" stroke-width="3" transform="rotate(${-20+v*12} 200 165)"/><circle cx="200" cy="165" r="${82-v*7}" fill="${d}"/><path d="M200 ${83+v*7}a${82-v*7} ${82-v*7} 0 0 1 0 ${164-v*14}q56-${82-v*7} 0-${164-v*14}" fill="#1b2a6b" opacity=".35"/><circle cx="${70+v*80}" cy="${v%2?250:96}" r="20" fill="${b}"/>`,
+Animals:(a,b,d,v)=>`<circle cx="${320-v*70}" cy="96" r="58" fill="${d}"/><path d="M0 236q120-80 220-30t180-30v144H0z" fill="${a}"/><path d="M0 272q200-26 400-4v14q-200-20-400 6z" fill="#0c2f20"/><g ${v%2?'transform="translate(400 0) scale(-1 1)"':''}><path d="M186 262v-34M212 262v-34" stroke="#0c2f20" stroke-width="6"/><path d="M20 268l96-96q24-62 86-76 14-34 48-30 32 4 34 36l36 14-38 8q0 106-88 116-46 4-72-18l-70 58z" fill="#10231b"/><path d="M226 130q42 12 38 46-10 50-62 58-40 4-44-14 60-20 68-90z" fill="#fff"/><path d="M112 184q44-44 92-34-6 62-88 60z" fill="${b}"/><circle cx="254" cy="94" r="7" fill="#fff"/></g>`,
+History:(a,b,d,v)=>`<circle cx="${90+v*70}" cy="95" r="54" fill="${d}"/><path d="M0 270h400v50H0z" fill="${a}"/><path d="M60 252h280v20H60zM80 100h240v20H80z" fill="${b}"/><path d="M70 100L200 ${38+v*5}l130 62z" fill="${b}"/>${[92,150,208,266].map((x,i)=>i==v?`<path d="M${x} 252v-62l14 9 20-14v67z" fill="${b}"/>`:`<path d="M${x} 120h34v132h-34z" fill="${b}"/><path d="M${x+22} 120h12v132h-12z" fill="${a}" opacity=".45"/>`).join('')}`,
+Books:(a,b,d,v)=>`<path d="M0 262h400v58H0z" fill="${d}"/>${[[a,38],[d,30],[b,44],[a,34],[d,42],[b,30]].map(([c,w],i)=>{const h=120+((i*37+v*29)%80),x=52+i*46;return`<g ${i==5?`transform="rotate(12 ${x} 262)"`:''}><path d="M${x} ${262-h}h${w}v${h}h-${w}z" fill="${c}"/><path d="M${x} ${262-h+16}h${w}v7h-${w}zM${x} 236h${w}v7h-${w}z" fill="${c==b?a:b}"/></g>`}).join('')}<path d="M${330} 262v-26h36v26z" fill="${a}"/>`,
+Learning:(a,b,d,v)=>`<path d="M110 320v-52q-44-36-44-104Q66 44 190 44t128 108l26 50q4 10-12 12h-16v34q0 22-24 22h-36v50z" fill="${b}"/>${[74,54,34,14].map((r,i)=>`<circle cx="${188+(i*v*3)}" cy="150" r="${r}" fill="${[a,'#74c7da',d,b][i]}"/>`).join('')}<circle cx="${40+v*14}" cy="70" r="14" fill="${d}"/><circle cx="360" cy="${70+v*16}" r="22" fill="${a}"/>`,
+'Magic cards':(a,b,d,v)=>[[-24,a],[-8,b],[8,d],[24,b]].map(([g,c],i)=>`<g transform="rotate(${g+v*2-3} 200 420)"><rect x="140" y="${70-(i==v?34:0)}" width="120" height="172" rx="10" fill="#1d0b26"/><rect x="148" y="${78-(i==v?34:0)}" width="104" height="156" rx="5" fill="${c}"/><rect x="156" y="${98-(i==v?34:0)}" width="88" height="66" fill="#4a1f5c"/><path d="M200 ${104-(i==v?34:0)}l20 27-20 27-20-27z" fill="${c==b?d:b}"/><path d="M156 ${180-(i==v?34:0)}h88M156 ${194-(i==v?34:0)}h88M156 ${208-(i==v?34:0)}h54" stroke="#1d0b26" stroke-width="5" opacity=".5"/></g>`).join(''),
+'Electronic music':(a,b,d,v)=>`<path d="M0 150${[0,1,2,3,4,5,6,7].map(i=>`q25 ${(i%2?1:-1)*(60+((i+v)%4)*34)} 50 0`).join('')}V320H0z" fill="${a}"/><rect x="40" y="186" width="320" height="150" rx="14" fill="${d}"/>${[0,1,2,3].map(i=>`<circle cx="${84+i*52}" cy="222" r="17" fill="${b}"/><path d="M${84+i*52} 222l${[-10,0,10,12][(i+v)%4]} -12" stroke="${d}" stroke-width="5"/>`).join('')}<rect x="276" y="206" width="62" height="34" rx="4" fill="#ff5d8f"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${62+i*35}" y="262" width="27" height="40" rx="5" fill="${(i*3+v)%4<2?'#ff5d8f':b}"/>`).join('')}`,
+Trails:(a,b,d,v)=>`<circle cx="${320-v*70}" cy="80" r="38" fill="${d}"/><path d="M-20 240L${90+v*20} 90l70 80 60-50 200 130z" fill="${d}" opacity=".45"/><path d="M${90+v*20} 90l-30 41 26-8 14 14 22-13z" fill="${b}"/><path d="M0 220q140-60 400 10v90H0z" fill="${a}"/><path d="M170 320q90-34 30-58t40-46l8 1q-40 22 14 44t-10 59z" fill="${b}"/><path d="M${60+v*8} 276l44-66 44 66z" fill="${d}"/><path d="M${104+v*8} 210l-13 66h28z" fill="#2a220c"/>${[300,340,374].map((x,i)=>`<path d="M${x} ${180+i*12}l22 80h-44z" fill="#3f5a34"/>`).join('')}`,
+'Rockies weather':(a,b,d,v)=>`<path d="M0 320V230l70-80 50 50 90-110 80 96 40-40 70 80v94z" fill="${a}"/><path d="M210 90l-38 47 24-8 16 17 20-17 20 6z" fill="${b}"/><path d="M${60+v*30} 128a34 34 0 0 1 14-66 52 52 0 0 1 98-14 42 42 0 0 1 62 32 26 26 0 0 1-4 48z" fill="${b}"/>${v%2?[0,1,2,3,4,5,6].map(i=>`<circle cx="${80+v*20+i*26}" cy="${156+(i%3)*34}" r="6" fill="#fff"/>`).join(''):`<path d="M${160+v*30} 128l-34 58h26l-14 52 48-70h-28l18-40z" fill="${d}"/>`}<path d="M0 290q200-50 400 0v30H0z" fill="#22384d"/>`};
+Object.assign(A,{
+'Disc golf':(a,b,d,v)=>`<circle cx="${330-v*200}" cy="66" r="30" fill="#ffd95e"/><path d="M0 236q160-60 400-8v92H0z" fill="${a}"/><path d="M196 74h8v206h-8z" fill="#22343c"/><path d="M146 82h108v18H146z" fill="${d}"/><path d="M150 100q4 60 46 82M172 100q2 50 26 82M228 100q-2 50-26 82M250 100q-4 60-46 82M200 100v82" fill="none" stroke="#6d808a" stroke-width="4"/><path d="M138 178h124l-12 40H150z" fill="#22343c"/><path d="M138 178h124v10H138z" fill="${b}"/><g transform="rotate(-14 90 120)"><ellipse cx="90" cy="124" rx="44" ry="12" fill="#a82a1a"/><ellipse cx="90" cy="118" rx="44" ry="11" fill="${d}"/></g>`,
+Road:(a,b,d,v)=>`<circle cx="${100+v*190}" cy="104" r="52" fill="${d}"/><path d="M0 190l80-70 70 56 90-96 80 84 80-50v206H0z" fill="${a}"/><path d="M0 206h400v114H0z" fill="#2b2a33"/><path d="M0 206h170L20 320H0zM400 206H222l130 114h48z" fill="${b}"/><path d="M194 206h6l-1 24h-6zM191 244h10l-2 30h-12zM185 288h16l-1 32h-22z" fill="${b}"/><path d="M322 150h8v110h-8z" fill="#2b2a33"/><path d="M286 146h72l18 17-18 17h-72z" fill="${d}"/>`,
+Synth:(a,b,d,v)=>`<path d="M0 0h400v320H0z" fill="${d}"/><path d="M24 40h352v150H24z" fill="${a}"/>${[0,1,2,3,4,5].map(i=>`<path d="M${40+i*8} ${150-i*14}q35-${70-i*8+v*14} 70 0t70 0 70 0 70 0" fill="none" stroke="${b}" stroke-width="4" opacity="${.3+i*.14}"/>`).join('')}${[0,1,2,3,4].map(i=>`<circle cx="${62+i*69}" cy="250" r="25" fill="${b}"/><path d="M${62+i*69} 250l${[-14,-4,10,15,2][(i+v)%5]}-16" stroke="${d}" stroke-width="6"/>`).join('')}`,
+Clips:(a,b,d,v)=>`<path d="M0 0h400v320H0z" fill="${d}"/>${[0,1,2,3,4].map(y=>[0,1,2,3,4].map(x=>`<rect x="${14+x*75}" y="${14+y*59}" width="69" height="52" rx="4" fill="${[T.Ableton[0],a,b,'#ef6b4a','#58b7c4'][x]}" opacity="${(x*3+y*2+v)%5<3?1:.18}"/>`).join('')).join('')}<path d="M34 28l24 12-24 12z" fill="${d}"/>`});
+A['Music production']=A['Vital and VSTs']=A.Synth;A.Ableton=A.Clips;A['Colorado trails']=A['Colorado parks']=A.Trails;A['Colorado trips']=A['US hidden gems']=A.Travel=A.Road;
+const art=c=>{const[,,a,b,d]=T[c.topic];return`<svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:${T[c.topic][0]}">${A[c.topic](a,b,d,c.v)}</svg>`};
+const I={up:'M7 11v9H4v-9zM7 11l4-8q3 0 3 3v4h5q2 0 1.6 2l-1.5 6.500Q18.6 20 17 20H7',down:'M7 13V4H4v9zM7 13l4 8q3 0 3-3v-4h5q2 0 1.6-2l-1.5-6.500Q18.6 4 17 4H7',save:'M6 3h12v18l-6-5-6 5z',copy:'M9 8h11v13H9zM15 8V3H4v13h5',feed:'M5 3h14v12H5zM7 19h10',you:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21q0-7 8-7t8 7z',out:'M8 6h10v10M18 6L6 18',next:'M9 5l7 7-7 7',plus:'M12 5v14M5 12h14'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
+
+/* state, kept only in this browser */
+const fresh=()=>({r:{},mute:[],size:1,daily:true,user:null,folders:[{id:'f1',name:'Trip planning',items:['tr1','we1']},{id:'f2',name:'Books to try',items:['bo1']},{id:'f3',name:'Magic nights',items:['mg3']}]});
+let S=fresh();try{S={...S,...JSON.parse(localStorage.magpie1||'{}')}}catch{}
+const keep=()=>{try{localStorage.magpie1=JSON.stringify(S)}catch{}};
+const saved=id=>S.folders.some(f=>f.items.includes(id));
+const taste=()=>{const t={},k={};for(const c of C){const n=(S.r[c.id]==1?1:S.r[c.id]==-1?-1.5:0)+(saved(c.id)?.6:0);t[c.topic]=(t[c.topic]||0)+n;k[c.kind]=(k[c.kind]||0)+n*.3}const g={};for(const x in G)g[x]=G[x].reduce((n,y)=>n+t[y],0);for(const y in t)t[y]+=(g[gof(y)]-t[y])*.4;return{t,k,g}};
+
+/* ranking: liked topics rise, disliked sink, and the same topic rarely repeats back to back */
+let kind='',jit={},seen=[];
+const shuffle=()=>C.forEach(c=>jit[c.id]=Math.random());
+function rank(done){
+ const{t,k}=taste();let left=C.filter(c=>!done.includes(c.id)&&(!kind||c.kind==kind)&&!S.mute.includes(c.topic)),out=[];
+ let p=done.map(i=>by[i].topic);const n=x=>p.filter(y=>y==x).length;
+ while(left.length){const sc=c=>t[c.topic]+k[c.kind]+jit[c.id]-n(c.topic)*.45-(p.at(-1)==c.topic?1.6:0)-(p.at(-2)==c.topic?.5:0)-(p.length&&gof(p.at(-1))==gof(c.topic)?.4:0);
+  const b=left.reduce((m,c)=>sc(c)>sc(m)?c:m);out.push(b);left=left.filter(c=>c!=b);p.push(b.topic)}
+ return out}
+const why=c=>{const n=C.filter(x=>x.topic==c.topic&&x.id!=c.id&&S.r[x.id]==1).length;return n?' · because you liked '+c.topic:''};
+const text=c=>(c.title?`<h2>${esc(c.title)}</h2><p>${esc(c.body)}</p>`:`<p class="q">“${esc(c.body)}”</p>`)+`<p class="by">${esc(c.src)}</p>${more(c)}`;
+const btn=(a,i,l,on)=>`<button data-a="${a}" ${on==null?'':`aria-pressed="${!!on}"`}>${ic(i)}${l}</button>`;
+const card=c=>`<article class="card" data-id="${c.id}" style="--c:${T[c.topic][0]};--t:${T[c.topic][1]}">${art(c)}<div class="txt"><small>${c.topic} · ${c.kind}${why(c)}</small>${text(c)}</div><div class="act">${btn('like','up','Like',S.r[c.id]==1)}${btn('dislike','down','Not for me',S.r[c.id]==-1)}${btn('save','save','Save',saved(c.id))}${btn('copy','copy','Copy')}</div></article>`;
+const endc=()=>`<article class="card end" style="--c:#14161a;--t:#fff"><h2 style="font-size:32px">That’s every sample card</h2><p>The real app keeps loading new ones. Start again to see how your likes changed the order, or pick more topics under You.</p><button class="go" data-a="again" style="background:#fff;color:#14161a">Start again</button></article>`;
+const feed=$('#feed');
+function build(){shuffle();feed.innerHTML=rank([]).map(card).join('')+endc();feed.scrollTop=0;tint()}
+function rerank(el){ // keep what was already scrolled past, reorder everything after it
+ const all=[...feed.children],i=all.indexOf(el),done=all.slice(0,i+1).map(e=>e.dataset.id).filter(Boolean);
+ all.slice(i+1).forEach(e=>e.remove());feed.insertAdjacentHTML('beforeend',rank(done).map(card).join('')+endc())}
+const cur=()=>feed.children[Math.round(feed.scrollTop/feed.clientHeight)]||feed.firstElementChild;
+const tint=()=>{const e=cur();if(e)document.body.style.setProperty('--back',e.style.getPropertyValue('--c'))};
+feed.addEventListener('scroll',tint,{passive:true});
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const goTo=el=>el&&feed.scrollTo({top:el.offsetTop,behavior:calm.matches?'auto':'smooth'});
+const marks=()=>document.querySelectorAll('.card[data-id]').forEach(e=>{const id=e.dataset.id,s=(a,v)=>e.querySelector(`[data-a=${a}]`)?.setAttribute('aria-pressed',v);s('like',S.r[id]==1);s('dislike',S.r[id]==-1);s('save',saved(id))});
+
+let tt;function toast(m,label,fn){const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${label?`<button>${label}</button>`:''}`;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4500);if(label)t.querySelector('button').onclick=()=>{t.hidden=true;fn()}}
+
+/* screens */
+let tab='feed',open=null,find='';
+function nav(){document.querySelector('nav').innerHTML=[['feed','Feed','feed'],['saved','Saved','save'],['you','You','you']].map(([k,l,i])=>`<button data-tab="${k}" ${tab==k?'aria-current="page"':''}>${ic(i)}${l}</button>`).join('');
+ for(const k of['feed','saved','you'])$('#p-'+k).hidden=tab!=k;if(tab=='saved')drawSaved();if(tab=='you')drawYou()}
+const kinds=()=>$('#kinds').innerHTML=[['','For you'],...Object.entries(K)].map(([k,l])=>`<button data-kind="${k}" aria-pressed="${kind==k}">${l}</button>`).join('');
+const item=c=>`<button class="row" data-view="${c.id}">${art(c)}<span><b>${esc(c.title||'“'+c.body.slice(0,64)+(c.body.length>64?'…':'')+'”')}</b><em>${c.topic} · ${c.kind}</em></span></button>`;
+function drawSaved(){const f=S.folders.find(x=>x.id==open),p=$('#p-saved');
+ if(f){p.innerHTML=`<button class="txtb" data-a="back">All folders</button><h1>${esc(f.name)}</h1>${f.items.map(i=>item(by[i])).join('')||'<p>Nothing here yet. Tap Save on any card and pick this folder.</p>'}<p style="margin-top:20px"><button class="alt" data-a="rename">Rename</button> <button class="bad" data-a="delf">Delete folder</button></p>`;return}
+ open=null;
+ p.innerHTML=`<div class="top"><h1>Saved</h1><button class="go" data-a="newf">New folder</button></div><input id="find" type="search" placeholder="Search saved ideas" aria-label="Search saved ideas" value="${esc(find)}"><div id="hits" style="margin-top:20px"></div>`;hits()}
+function hits(){const q=find.trim().toLowerCase(),h=$('#hits');
+ if(q){const m=C.filter(c=>saved(c.id)&&(c.title+c.body+c.src+c.topic).toLowerCase().includes(q));h.innerHTML=m.map(item).join('')||'<p>No saved ideas match that.</p>';return}
+ h.innerHTML=S.folders.length?`<div id="folders">${S.folders.map(f=>`<button data-open="${f.id}"><div class="cov">${f.items.slice(-3).reverse().map(i=>art(by[i])).join('')||'<i></i>'}</div><b>${esc(f.name)}</b><span>${f.items.length} saved</span></button>`).join('')}</div>`:'<p>No folders yet. Make one to start saving.</p>'}
+const link=(a,l,e='')=>`<button class="row" data-a="${a}"><span>${l}${e?`<em>${e}</em>`:''}</span>${ic('next')}</button>`;
+function drawYou(){const{g:gs}=taste(),u=S.user;
+ $('#p-you').innerHTML=`<h1>${u?'Hi, '+esc(u.name):'You'}</h1>`+(u?'':`<div class="hero">${art(by.sc1)}<div><h2>Keep your folders on every device</h2><p>A free account saves your likes and folders.</p><button class="go wide" data-a="signup">Create free account</button><button class="txtb wide" data-a="signin">I already have an account</button></div></div>`)+
+ `<h3>Topics you follow</h3><p class="note">Tap a topic to follow it or drop it.</p>`+Object.entries(G).map(([g,ts])=>`<div class="top gh"><b>${g}</b><button class="txtb" data-all="${g}">${ts.some(x=>S.mute.includes(x))?'Follow all':'Drop all'}</button></div><div class="chips">${ts.map(x=>{const on=!S.mute.includes(x);return`<button data-topic="${x}" aria-pressed="${on}" ${on?`style="background:${T[x][0]};color:${T[x][1]}"`:''}>${x}</button>`}).join('')}</div>`).join('')+
+ `<h3>What your feed is learning</h3><p class="note">Likes and saves fill a bar. “Not for me” drains it.</p>`+Object.keys(G).map(k=>`<div class="bar"><span>${k}</span><i><u style="width:${Math.max(5,Math.min(100,50+gs[k]*12))}%;background:var(--blue)"></u></i></div>`).join('')+
+ `<button class="txtb" data-a="reset">Reset likes and dislikes</button>
+ <h3>Reading</h3><label class="f" for="size">Text size</label><input type="range" id="size" min=".9" max="1.15" step=".05" value="${S.size}">
+ <label class="row" for="daily"><span>Daily idea<em>One notification each morning (mock-up)</em></span><input type="checkbox" id="daily" ${S.daily?'checked':''}></label>`+
+ (u?`<h3>Account</h3>${link('name','Name',esc(u.name))}${link('email','Email',esc(u.email))}${link('reset-pw','Change password','We email you a link')}${link('out','Sign out')}<button class="row bad" data-a="del"><span>Delete account</span></button>`:'')+
+ link('install','Add to home screen')+`<p class="note" style="margin-top:24px">Preview only. The cards are samples. Your taps stay in this browser.</p>`}
+
+/* sheets */
+const dlg=$('#dlg'),show=h=>{dlg.innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0},shut=()=>dlg.open&&dlg.close();
+dlg.addEventListener('click',e=>{if(e.target==dlg)shut()});
+let saving=null;
+function saveSheet(id){saving=id;show(`<div class="sheet"><h2>Save to</h2>${S.folders.map(f=>`<label class="row" for="s-${f.id}"><span>${esc(f.name)}<em>${f.items.length} saved</em></span><input type="checkbox" id="s-${f.id}" data-into="${f.id}" ${f.items.includes(id)?'checked':''}></label>`).join('')}<form data-f="quick"><label class="f" for="qname">New folder</label><div style="display:flex;gap:8px;align-items:end"><input id="qname" maxlength="40" autocomplete="off"><button class="alt" style="height:48px">Add</button></div></form><button class="go wide" data-a="shut" style="margin-top:20px">Done</button></div>`)}
+const nameSheet=(f,h,l,v,b)=>show(`<div class="sheet"><h2>${h}</h2><form data-f="${f}"><label class="f">${l}<input id="nm" maxlength="40" autocomplete="off" value="${esc(v)}"></label><button class="go wide">${b}</button><button type="button" class="wide" data-a="shut">Cancel</button></form></div>`);
+const ask=(h,p,a,b)=>show(`<div class="sheet"><h2>${h}</h2><p>${p}</p><button class="go wide" data-a="${a}">${b}</button><button class="wide" data-a="shut">Cancel</button></div>`);
+const mock='<p class="note" style="margin-top:12px">Mock-up: these boxes are filled in and locked, so no real password goes in.</p>';
+const fld=(l,v,t='text')=>`<label class="f">${l}<input readonly type="${t}" value="${v}" autocomplete="off"></label>`;
+const auth={
+signup:()=>show(`<div class="sheet"><h2>Create your account</h2><form data-f="auth">${fld('Name','Sam')}${fld('Email','sam@example.com')}${fld('Password','samplepass','password')}${mock}<button class="go wide">Create account</button><button type="button" class="txtb wide" data-a="signin">Sign in instead</button></form></div>`),
+signin:()=>show(`<div class="sheet"><h2>Welcome back</h2><form data-f="auth">${fld('Email','sam@example.com')}${fld('Password','samplepass','password')}${mock}<button class="go wide">Sign in</button><button type="button" class="txtb wide" data-a="reset-pw">Forgot password?</button><button type="button" class="txtb wide" data-a="signup">Create an account</button></form></div>`),
+'reset-pw':()=>show(`<div class="sheet"><h2>Reset your password</h2><p>We’ll email you a link to choose a new one.</p><form data-f="pw">${fld('Email',esc(S.user?.email||'sam@example.com'))}${mock}<button class="go wide">Email me a link</button><button type="button" class="wide" data-a="shut">Cancel</button></form></div>`)};
+const addF=n=>{const f={id:'f'+Date.now(),name:n,items:[]};S.folders.push(f);return f};
+
+const act={
+like(id,el){const on=S.r[id]==1;on?delete S.r[id]:S.r[id]=1;keep();marks();if(feed.contains(el))rerank(el);toast(on?'Like removed':`More ${by[id].topic} cards coming up`)},
+dislike(id,el){if(S.r[id]==-1){delete S.r[id];keep();marks();if(feed.contains(el))rerank(el);return}
+ const old=S.r[id];S.r[id]=-1;keep();marks();const f=feed.contains(el);if(f){rerank(el);goTo(el.nextElementSibling)}
+ toast(`Fewer ${by[id].topic} cards from now on`,'Undo',()=>{old?S.r[id]=old:delete S.r[id];keep();marks();if(f&&el.isConnected){rerank(el);goTo(el)}})},
+save:id=>saveSheet(id),
+async copy(id){const c=by[id];try{await navigator.clipboard.writeText((c.title?c.title+'\n'+c.body:'“'+c.body+'”')+'\n'+c.src);toast('Copied, ready to paste')}catch{toast('Copying is blocked in this browser')}},
+story(){show(`<div class="sheet"><h2>The full article opens here</h2><p>This headline is a placeholder, so there is no real story behind it. In the real app, this button takes you to the publisher’s own page.</p><button class="go wide" data-a="shut" style="margin-top:20px">Got it</button></div>`)},again(){build()},back(){open=null;drawSaved()},shut,
+newf:()=>nameSheet('newf','New folder','Folder name','','Create folder'),
+rename:()=>nameSheet('rename','Rename folder','Folder name',S.folders.find(f=>f.id==open).name,'Save name'),
+delf(){const i=S.folders.findIndex(f=>f.id==open),f=S.folders[i];S.folders.splice(i,1);open=null;keep();marks();drawSaved();toast('Folder deleted','Undo',()=>{S.folders.splice(i,0,f);keep();marks();if(tab=='saved')drawSaved()})},
+reset(){const o=S.r;S.r={};keep();build();drawYou();toast('Likes and dislikes cleared','Undo',()=>{S.r=o;keep();build();if(tab=='you')drawYou()})},
+...auth,
+name:()=>nameSheet('name','Your name','Name',S.user.name,'Save'),
+email:()=>show(`<div class="sheet"><h2>Change email</h2><p>We’ll send a link to the new address. It switches when you open the link.</p><form data-f="mail">${fld('New email','sam.new@example.com')}${mock}<button class="go wide">Send the link</button><button type="button" class="wide" data-a="shut">Cancel</button></form></div>`),
+out(){S.user=null;keep();drawYou();toast('Signed out')},
+del:()=>ask('Delete your account?','This would remove your folders, likes and sign-in for good. In this preview it only signs you out.','del2','Delete account'),
+del2(){S.user=null;keep();shut();drawYou();toast('Account deleted (preview)')},
+install:()=>show(`<div class="sheet"><h2>Add to home screen</h2><p>The real app will be installable on Android: open it in Chrome, tap the menu, then “Add to home screen”. It gets its own icon and opens full screen.</p><p class="note" style="margin-top:12px">This preview can’t be installed that way yet.</p><button class="go wide" data-a="shut" style="margin-top:20px">Got it</button></div>`)};
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){if(d.tab=='saved')open=null;tab=d.tab;$('#toast').hidden=true;nav()}
+ else if(d.kind!=null){kind=d.kind;kinds();build()}
+ else if(d.topic||d.all){const ts=d.all?G[d.all]:[d.topic],off=ts.some(x=>S.mute.includes(x));S.mute=S.mute.filter(x=>!ts.includes(x));if(!off)S.mute.push(...ts);keep();build();const y=$('#p-you').scrollTop;drawYou();$('#p-you').scrollTop=y;[...document.querySelectorAll('[data-topic],[data-all]')].find(x=>x.dataset.topic==d.topic&&x.dataset.all==d.all)?.focus({preventScroll:true})}
+ else if(d.open){open=d.open;drawSaved();$('#p-saved').scrollTop=0}
+ else if(d.view)show(`<div id="view">${card(by[d.view])}</div><div style="padding:0 20px 20px"><button class="alt wide" data-a="shut">Close</button></div>`);
+ else if(d.a){const el=b.closest('.card');act[d.a](el?.dataset.id,el)}});
+document.addEventListener('submit',e=>{e.preventDefault();const k=e.target.dataset.f,v=e.target.querySelector('input:not([readonly])')?.value.trim();
+ if(k=='quick'){if(!v)return;addF(v).items.push(saving);keep();marks();saveSheet(saving);return}
+ if(k=='newf'){if(!v)return;addF(v)}
+ if(k=='rename'){if(!v)return;S.folders.find(f=>f.id==open).name=v}
+ if(k=='name'){if(!v)return;S.user.name=v}
+ if(k=='auth'){S.user={name:'Sam',email:'sam@example.com'};toast('Signed in (preview)')}
+ if(k=='pw'||k=='mail'){show(`<div class="sheet"><h2>Check your email</h2><p>In the real app, a link would be on its way to ${k=='pw'?esc(S.user?.email||'sam@example.com'):'sam.new@example.com'}. Nothing was sent from this preview.</p><button class="go wide" data-a="shut" style="margin-top:20px">Done</button></div>`);return}
+ keep();shut();nav()});
+document.addEventListener('change',e=>{const d=e.target.dataset;
+ if(d.into){const f=S.folders.find(x=>x.id==d.into);f.items=f.items.filter(i=>i!=saving);if(e.target.checked)f.items.push(saving);e.target.previousElementSibling.lastElementChild.textContent=f.items.length+' saved';keep();marks()}
+ if(e.target.id=='daily'){S.daily=e.target.checked;keep()}});
+document.addEventListener('input',e=>{if(e.target.id=='find'){find=e.target.value;hits()}if(e.target.id=='size'){S.size=+e.target.value;size();keep()}});
+const size=()=>document.documentElement.style.setProperty('--size',S.size);
+dlg.addEventListener('close',()=>{if(tab=='saved')drawSaved();if(saving){const e=cur();if(e?.dataset.id==saving&&tab=='feed')rerank(e);saving=null}});
+feed.addEventListener('keydown',e=>{const c=cur();if(e.key=='ArrowDown'){e.preventDefault();goTo(c.nextElementSibling)}if(e.key=='ArrowUp'){e.preventDefault();goTo(c.previousElementSibling)}});
+size();kinds();nav();build();
+}
+</script></body></html>

@@ -1,0 +1,230 @@
+[
+ {
+  "id": "philosophy",
+  "name": "Philosophy",
+  "group": "Ideas and learning",
+  "card": "#f2b632",
+  "text": "#1d1608",
+  "art": [
+   "#d98a1c",
+   "#fff0c2",
+   "#7a3410"
+  ]
+ },
+ {
+  "id": "science",
+  "name": "Science",
+  "group": "Science and animals",
+  "card": "#1b2a6b",
+  "text": "#fff",
+  "art": [
+   "#33479f",
+   "#f4c9a8",
+   "#e8684a"
+  ]
+ },
+ {
+  "id": "animals",
+  "name": "Animals",
+  "group": "Science and animals",
+  "card": "#175a3e",
+  "text": "#fff",
+  "art": [
+   "#2f8558",
+   "#a9d59a",
+   "#f6d77a"
+  ]
+ },
+ {
+  "id": "history",
+  "name": "History",
+  "group": "Ideas and learning",
+  "card": "#a83f1d",
+  "text": "#fff",
+  "art": [
+   "#7d2a10",
+   "#f3c7a0",
+   "#ffe6c9"
+  ]
+ },
+ {
+  "id": "books",
+  "name": "Books",
+  "group": "Ideas and learning",
+  "card": "#f5cfd6",
+  "text": "#3b0d1e",
+  "art": [
+   "#d9465f",
+   "#fff4f2",
+   "#7b1d3a"
+  ]
+ },
+ {
+  "id": "learning",
+  "name": "Learning",
+  "group": "Ideas and learning",
+  "card": "#74c7da",
+  "text": "#08262f",
+  "art": [
+   "#3f9db5",
+   "#e4f7fa",
+   "#f26b4e"
+  ]
+ },
+ {
+  "id": "magic-cards",
+  "name": "Magic cards",
+  "group": "Games",
+  "card": "#4a1f5c",
+  "text": "#fff",
+  "art": [
+   "#7a3c8f",
+   "#f0d9a8",
+   "#e8743b"
+  ]
+ },
+ {
+  "id": "electronic-music",
+  "name": "Electronic music",
+  "group": "Music making",
+  "card": "#ff5d8f",
+  "text": "#2b0414",
+  "art": [
+   "#d23468",
+   "#ffe3a6",
+   "#3a0a5e"
+  ]
+ },
+ {
+  "id": "trails",
+  "name": "Trails",
+  "group": "Hiking and weather",
+  "card": "#e9d9a6",
+  "text": "#2a220c",
+  "art": [
+   "#8aa05a",
+   "#fffaf0",
+   "#c4502a"
+  ]
+ },
+ {
+  "id": "rockies-weather",
+  "name": "Rockies weather",
+  "group": "Hiking and weather",
+  "card": "#35506b",
+  "text": "#fff",
+  "art": [
+   "#56758f",
+   "#e6edf2",
+   "#ffd34d"
+  ]
+ },
+ {
+  "id": "disc-golf",
+  "name": "Disc golf",
+  "group": "Games",
+  "card": "#bfe3f2",
+  "text": "#0b2a38",
+  "art": [
+   "#5d9a55",
+   "#ffffff",
+   "#e2452f"
+  ]
+ },
+ {
+  "id": "music-production",
+  "name": "Music production",
+  "group": "Music making",
+  "card": "#5b2be0",
+  "text": "#fff",
+  "art": [
+   "#7f57f0",
+   "#ffe08a",
+   "#1d0a57"
+  ]
+ },
+ {
+  "id": "ableton",
+  "name": "Ableton",
+  "group": "Music making",
+  "card": "#ffd23f",
+  "text": "#241a00",
+  "art": [
+   "#f0a91c",
+   "#ffffff",
+   "#2a2118"
+  ]
+ },
+ {
+  "id": "vital-and-vsts",
+  "name": "Vital and VSTs",
+  "group": "Music making",
+  "card": "#0f6f74",
+  "text": "#fff",
+  "art": [
+   "#1a9298",
+   "#c9f5ea",
+   "#062f33"
+  ]
+ },
+ {
+  "id": "colorado-trails",
+  "name": "Colorado trails",
+  "group": "Hiking and weather",
+  "card": "#f4b08a",
+  "text": "#2f1206",
+  "art": [
+   "#7d8f4e",
+   "#fff6ea",
+   "#a8321f"
+  ]
+ },
+ {
+  "id": "colorado-parks",
+  "name": "Colorado parks",
+  "group": "Hiking and weather",
+  "card": "#c9d7f0",
+  "text": "#0f1f3f",
+  "art": [
+   "#6f8f6a",
+   "#ffffff",
+   "#d2592f"
+  ]
+ },
+ {
+  "id": "colorado-trips",
+  "name": "Colorado trips",
+  "group": "Places to go",
+  "card": "#8e2f4f",
+  "text": "#fff",
+  "art": [
+   "#6b1e38",
+   "#f7cfa8",
+   "#f2a03d"
+  ]
+ },
+ {
+  "id": "us-hidden-gems",
+  "name": "US hidden gems",
+  "group": "Places to go",
+  "card": "#10405c",
+  "text": "#fff",
+  "art": [
+   "#1d6383",
+   "#f3d9a4",
+   "#f08a4b"
+  ]
+ },
+ {
+  "id": "travel",
+  "name": "Travel",
+  "group": "Places to go",
+  "card": "#f7e3c4",
+  "text": "#33200a",
+  "art": [
+   "#d99a52",
+   "#ffffff",
+   "#2563a8"
+  ]
+ }
+]
