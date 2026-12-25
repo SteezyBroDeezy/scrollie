@@ -6,7 +6,7 @@
  * map) keeps the order from feeling too mechanical.
  */
 import { CARDS, groupOfTopic, TOPIC_BY_ID, TOPIC_GROUPS } from './data'
-import type { SampleCard, ScrollieState } from './types'
+import type { Card, ScrollieState } from './types'
 import { isSaved } from './state'
 
 interface Taste {
@@ -55,18 +55,18 @@ export function rankCards(
   doneIds: string[],
   kindFilter: string,
   jitter: Record<string, number>
-): SampleCard[] {
+): Card[] {
   const { topicScore, kindScore } = computeTaste(state)
   const doneSet = new Set(doneIds)
   let left = CARDS.filter(
     (c) => !doneSet.has(c.id) && (!kindFilter || c.type === kindFilter) && !state.mutedTopics.includes(c.topic)
   )
-  const out: SampleCard[] = []
+  const out: Card[] = []
   const pastTopics = doneIds.map((id) => CARD_TOPIC[id]).filter((t): t is string => !!t)
 
   const countInPast = (topic: string) => pastTopics.filter((t) => t === topic).length
 
-  const scoreOf = (card: SampleCard): number => {
+  const scoreOf = (card: Card): number => {
     const last = pastTopics.at(-1)
     const secondLast = pastTopics.at(-2)
     const sameGroupAsLast = pastTopics.length > 0 && groupOfTopic(last!) === groupOfTopic(card.topic)
@@ -106,7 +106,7 @@ export function newJitter(): Record<string, number> {
 }
 
 /** True if there's at least one other card of this topic the person has liked. */
-export function whyRecommended(state: ScrollieState, card: SampleCard): string | null {
+export function whyRecommended(state: ScrollieState, card: Card): string | null {
   const likedSameTopic = CARDS.some(
     (c) => c.topic === card.topic && c.id !== card.id && state.reactions[c.id] === 1
   )

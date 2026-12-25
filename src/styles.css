@@ -20,6 +20,7 @@ main>section{position:absolute;inset:0}
 .card{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;background:var(--c);color:var(--t);--blue:currentColor}
 .card .art{flex:1 1 0;min-height:90px;width:100%}
 .art svg{width:100%;height:100%;display:block}
+.art img{width:100%;height:100%;object-fit:cover;display:block;background:var(--soft)}
 .txt{padding:18px 22px 0;font-size:calc(17px*var(--size,1))}
 .txt small{display:block;font-size:14px;font-weight:600;margin-bottom:10px}
 .txt h2{font-size:calc(clamp(27px,8vw,34px)*var(--size,1));margin-bottom:10px}

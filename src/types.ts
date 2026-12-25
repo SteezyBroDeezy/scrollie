@@ -1,6 +1,6 @@
-export type CardType = 'quote' | 'idea' | 'book' | 'news'
+export type CardType = 'quote' | 'idea' | 'book' | 'news' | 'art' | 'fact'
 
-export interface SampleCard {
+export interface Card {
   id: string
   type: CardType
   topic: string
@@ -10,7 +10,11 @@ export interface SampleCard {
   sourceName: string
   sourceUrl: string
   licence: string | null
-  checked: boolean
+  /** Sample dev data only — real cards from Firestore never set this. */
+  checked?: boolean
+  access?: 'free' | 'subscription' | 'unknown'
+  image?: string
+  imageCredit?: string
 }
 
 export interface Topic {

@@ -5,10 +5,12 @@ import { SavedTab } from './components/SavedTab'
 import { YouTab } from './components/YouTab'
 import { NavBar } from './components/NavBar'
 import { Toast } from './components/Toast'
+import { useLiveCards } from './firestoreCards'
 
 export function App() {
   const store = useStore()
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const liveCards = useLiveCards()
 
   useEffect(() => {
     document.documentElement.style.setProperty('--size', String(store.state.textSize))
@@ -28,7 +30,7 @@ export function App() {
   return (
     <div id="app">
       <main>
-        {store.tab === 'feed' && <Feed />}
+        {store.tab === 'feed' && <Feed cardsVersion={liveCards.version} />}
         {store.tab === 'saved' && <SavedTab />}
         {store.tab === 'you' && <YouTab />}
       </main>

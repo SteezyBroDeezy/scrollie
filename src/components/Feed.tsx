@@ -16,7 +16,7 @@ const KIND_FILTERS: { id: CardType | ''; label: string }[] = [
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function Feed() {
+export function Feed({ cardsVersion }: { cardsVersion: number }) {
   const store = useStore()
   const [kindFilter, setKindFilter] = useState<CardType | ''>('')
   const jitterRef = useRef(newJitter())
@@ -30,6 +30,19 @@ export function Feed() {
     setOrder(rankCards(store.state, [], filter, jitterRef.current).map((c) => c.id))
     containerRef.current?.scrollTo({ top: 0 })
   }
+
+  // Real cards replacing the bundled sample data (or a later refresh of
+  // them) swap out data.ts's CARDS entirely, which can include IDs this
+  // feed's current order has never heard of — rebuild from scratch.
+  const isFirstCardsVersion = useRef(true)
+  useEffect(() => {
+    if (isFirstCardsVersion.current) {
+      isFirstCardsVersion.current = false
+      return
+    }
+    rebuild(kindFilter)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cardsVersion])
 
   function withReaction(cardId: string, value: Reaction | undefined): ScrollieState {
     const reactions = { ...store.state.reactions }

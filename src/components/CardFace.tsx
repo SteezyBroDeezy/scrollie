@@ -1,10 +1,10 @@
 import { Art } from './Art'
 import { Icon } from '../icons'
 import { kindLabel, TOPIC_BY_ID } from '../data'
-import type { SampleCard } from '../types'
+import type { Card } from '../types'
 
 export interface CardFaceProps {
-  card: SampleCard
+  card: Card
   variant: number
   liked: boolean
   disliked: boolean
@@ -36,7 +36,13 @@ export function CardFace({
 
   return (
     <article className={`card${className ? ' ' + className : ''}`} data-id={card.id} style={style}>
-      <Art topicId={card.topic} variant={variant} />
+      {card.image ? (
+        <div className="art">
+          <img src={card.image} alt={card.title ?? ''} loading="lazy" />
+        </div>
+      ) : (
+        <Art topicId={card.topic} variant={variant} />
+      )}
       <div className="txt">
         <small>
           {topic?.name ?? card.topic} · {kindLabel(card.type)}
@@ -50,7 +56,10 @@ export function CardFace({
         ) : (
           <p className="q">“{card.text}”</p>
         )}
-        <p className="by">{card.credit}</p>
+        <p className="by">
+          {card.credit}
+          {card.imageCredit ? ` · ${card.imageCredit}` : ''}
+        </p>
         <a className="more" target="_blank" rel="noopener" href={card.sourceUrl}>
           {card.sourceName === 'Project Gutenberg' ? 'Read the full book free' : `Learn more on ${card.sourceName}`}
           <Icon name="out" />
