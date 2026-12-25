@@ -9,3 +9,4 @@ dist/
 .firebase/
 *.log
 .DS_Store
+scripts/out/
